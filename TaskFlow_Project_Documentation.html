@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow - Complete Project Documentation</title>
+    <style>
+        @page {
+            margin: 1.5cm;
+            size: A4;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #1a1a2e;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .header .subtitle {
+            margin-top: 20px;
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .content {
+            padding: 50px;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin: 35px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        h2:first-child {
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #1a1a2e;
+            font-size: 1.3rem;
+            margin: 25px 0 15px 0;
+        }
+
+        h4 {
+            color: #4a4a6a;
+            font-size: 1.1rem;
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            margin: 12px 0;
+            color: #4a4a6a;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 4px solid #667eea;
+        }
+
+        .feature-card h4 {
+            color: #667eea;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .tech-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .tech-badge.secondary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .tech-badge.tertiary {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: #1a1a2e;
+        }
+
+        .command-box {
+            background: #1a1a2e;
+            color: #00ff88;
+            padding: 20px 25px;
+            border-radius: 12px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+
+        .command-box .comment {
+            color: #888;
+        }
+
+        .command-box .prompt {
+            color: #667eea;
+        }
+
+        .step-list {
+            list-style: none;
+            counter-reset: step-counter;
+            padding: 0;
+        }
+
+        .step-list li {
+            counter-increment: step-counter;
+            margin: 20px 0;
+            padding: 20px 20px 20px 70px;
+            background: #f8f9ff;
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .api-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .api-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .api-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .api-table tr:nth-child(even) {
+            background: #f8f9ff;
+        }
+
+        .api-table code {
+            background: #e5e7eb;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-family: 'Consolas', monospace;
+            font-size: 0.85rem;
+        }
+
+        .method {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .method.get {
+            background: #10b981;
+            color: white;
+        }
+
+        .method.post {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .method.put {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .method.delete {
+            background: #ef4444;
+            color: white;
+        }
+
+        .method.patch {
+            background: #8b5cf6;
+            color: white;
+        }
+
+        .structure-tree {
+            background: #1a1a2e;
+            color: #f0f0f0;
+            padding: 25px 30px;
+            border-radius: 12px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            line-height: 1.8;
+            overflow-x: auto;
+        }
+
+        .structure-tree .folder {
+            color: #fbbf24;
+        }
+
+        .structure-tree .file {
+            color: #60a5fa;
+        }
+
+        .structure-tree .comment {
+            color: #6b7280;
+        }
+
+        .env-box {
+            background: #fffbeb;
+            border-left: 4px solid #fbbf24;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 15px 0;
+        }
+
+        .env-box code {
+            display: block;
+            font-family: 'Consolas', monospace;
+            margin: 5px 0;
+        }
+
+        .warning-box {
+            background: #fef3c7;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: #d1fae5;
+            border-left: 4px solid #10b981;
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin: 20px 0;
+        }
+
+        .footer {
+            background: #1a1a2e;
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .footer p {
+            color: #9ca3af;
+            margin: 5px 0;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        ul {
+            margin: 15px 0 15px 25px;
+        }
+
+        ul li {
+            margin: 8px 0;
+            color: #4a4a6a;
+        }
+
+        .model-card {
+            background: #f8f9ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+
+        .model-card h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .model-card .field {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+
+        .model-card .field:last-child {
+            border-bottom: none;
+        }
+
+        .model-card .field-name {
+            font-weight: 600;
+            color: #1a1a2e;
+        }
+
+        .model-card .field-type {
+            color: #667eea;
+            font-family: 'Consolas', monospace;
+            font-size: 0.9rem;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+
+            .header {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1>📋 TaskFlow</h1>
+            <p>Advanced Task Management Application</p>
+            <p class="subtitle">Complete Project Documentation & Technical Guide</p>
+        </div>
+
+        <div class="content">
+            <!-- Overview Section -->
+            <h2>📖 Project Overview</h2>
+            <p>
+                <strong>TaskFlow</strong> is a comprehensive, full-stack task management web application designed for
+                personal productivity and goal tracking. Built with modern technologies including
+                <strong>React 19, Express.js, Node.js, and MySQL</strong>, it provides users with powerful tools to
+                manage daily tasks, set monthly goals, track yearly objectives, and create custom planning cycles.
+            </p>
+            <p>
+                The application follows a <strong>client-server architecture</strong> with a RESTful API backend and a
+                responsive React frontend. It features secure JWT-based authentication, real-time analytics, and a
+                beautiful dark-themed modern user interface.
+            </p>
+
+            <div class="info-box">
+                <strong>💡 Key Highlights:</strong>
+                <ul>
+                    <li><strong>Full-Stack Architecture:</strong> Separate client (React) and server (Express.js)
+                        modules for clean separation of concerns</li>
+                    <li><strong>Modern Tech Stack:</strong> React 19 with Vite 7, Express.js 4, Sequelize ORM with MySQL
+                    </li>
+                    <li><strong>Secure Authentication:</strong> JWT-based auth with bcrypt password hashing and
+                        protected routes</li>
+                    <li><strong>Beautiful UI/UX:</strong> Dark-themed modern design with gradient accents and smooth
+                        animations</li>
+                    <li><strong>Real-time Analytics:</strong> Productivity scoring, completion trends, and visual
+                        charts with Recharts</li>
+                    <li><strong>Multi-Horizon Planning:</strong> Daily, monthly, yearly, and custom cycle planning
+                        support</li>
+                </ul>
+            </div>
+
+            <!-- Features Section -->
+            <h2>✨ Complete Feature Set</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4>🎯 Multi-Horizon Planning</h4>
+                    <p>Manage daily tasks, monthly goals, yearly objectives, and custom planning cycles. Support for
+                        52-week challenges, 365-day plans, and user-defined timeframes.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📋 Advanced Task Management</h4>
+                    <p>Four priority levels (Urgent, High, Medium, Low), custom categories, tagging system, recurring
+                        schedules, due dates with reminders, and comprehensive status tracking.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📊 Analytics & Insights</h4>
+                    <p>Productivity score calculation based on task completion, completion trends over time, priority
+                        distribution charts, category analysis, and weekly/monthly performance reports.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>📅 Interactive Calendar</h4>
+                    <p>Monthly calendar visualization with task display, click-to-add functionality, color-coded
+                        priority and status indicators, and seamless navigation between months.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔐 Secure Authentication</h4>
+                    <p>JWT-based authentication with 7-day token expiry, bcrypt password hashing with salt rounds,
+                        protected API routes, and complete user data isolation.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🎨 Modern UI/UX Design</h4>
+                    <p>Dark mode theme with light mode toggle, responsive design for all devices, gradient accents,
+                        smooth CSS animations, and interactive Recharts visualizations.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>🔄 Task Status Workflow</h4>
+                    <p>Smooth status transitions: Pending → In Progress → Completed → Archived. Automatic completion
+                        timestamp recording and visual status indicators.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>⚙️ User Preferences</h4>
+                    <p>Customizable theme preferences (dark/light), configurable default views, notification settings,
+                        and persistent settings stored per user account.</p>
+                </div>
+            </div>
+
+            <!-- Tech Stack Section -->
+            <h2>🛠 Technology Stack</h2>
+
+            <h3>Frontend Technologies</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">React 19</span>
+                <span class="tech-badge">Vite 7</span>
+                <span class="tech-badge">React Router v7</span>
+                <span class="tech-badge secondary">Recharts 3</span>
+                <span class="tech-badge secondary">Lucide Icons</span>
+                <span class="tech-badge secondary">Axios</span>
+                <span class="tech-badge tertiary">date-fns 4</span>
+            </div>
+            <p><strong>Frontend Architecture:</strong> The client is built with React 19 using functional components and
+                hooks. State management is handled through React Context API (AuthContext for authentication,
+                TaskContext for task operations). Vite 7 provides fast development builds and optimized production
+                bundling.</p>
+
+            <h3>Backend Technologies</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">Node.js 18+</span>
+                <span class="tech-badge">Express.js 4</span>
+                <span class="tech-badge">MySQL</span>
+                <span class="tech-badge secondary">Sequelize 6 ORM</span>
+                <span class="tech-badge secondary">JWT (jsonwebtoken)</span>
+                <span class="tech-badge secondary">bcryptjs</span>
+                <span class="tech-badge tertiary">XAMPP</span>
+            </div>
+            <p><strong>Backend Architecture:</strong> The server uses Express.js with ES Modules. Sequelize ORM handles
+                database operations with MySQL. Authentication uses JWT tokens with bcrypt password hashing. The API
+                follows RESTful conventions with proper error handling middleware.</p>
+
+            <h3>Development & Testing Tools</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">Jest 29</span>
+                <span class="tech-badge">Supertest</span>
+                <span class="tech-badge secondary">ESLint 9</span>
+                <span class="tech-badge tertiary">Node --watch</span>
+            </div>
+            <p><strong>Testing Strategy:</strong> Backend API tests are written with Jest and Supertest. The server
+                supports watch mode for development. ESLint maintains code quality on the frontend.</p>
+
+            <!-- Database Models Section -->
+            <div class="page-break"></div>
+            <h2>🗄️ Database Schema & Models</h2>
+            <p>TaskFlow uses MySQL with Sequelize ORM. The database consists of three main tables with proper
+                relationships and indexing for optimal performance.</p>
+
+            <div class="model-card">
+                <h4>👤 User Model</h4>
+                <p>Stores user account information and preferences. Passwords are hashed using bcrypt before storage.
+                </p>
+                <div class="field">
+                    <span class="field-name">id</span><span class="field-type">INTEGER (Primary Key, Auto
+                        Increment)</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">name</span><span class="field-type">STRING(50) - Required</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">email</span><span class="field-type">STRING(255) - Required, Unique,
+                        Lowercase</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">password</span><span class="field-type">STRING(255) - Hashed with
+                        bcrypt</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">preferences</span><span class="field-type">JSON - {theme, defaultView,
+                        notifications}</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">createdAt / updatedAt</span><span class="field-type">DATETIME -
+                        Auto-managed timestamps</span>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <h4>✅ Task Model</h4>
+                <p>Core task data with support for priorities, categories, tags, recurring schedules, and reminders.</p>
+                <div class="field">
+                    <span class="field-name">id</span><span class="field-type">INTEGER (Primary Key, Auto
+                        Increment)</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">userId</span><span class="field-type">INTEGER - Foreign Key to users</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">title</span><span class="field-type">STRING(200) - Required</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">description</span><span class="field-type">TEXT - Max 2000
+                        characters</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">priority</span><span class="field-type">ENUM('low', 'medium', 'high',
+                        'urgent')</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">category</span><span class="field-type">STRING(50) - Custom category</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">tags</span><span class="field-type">JSON - Array of tag strings</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">status</span><span class="field-type">ENUM('pending', 'in-progress',
+                        'completed', 'archived')</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">dueDate</span><span class="field-type">DATE - Optional deadline</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">completedAt</span><span class="field-type">DATE - Auto-set when
+                        completed</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">planningType</span><span class="field-type">ENUM('daily', 'monthly',
+                        'yearly', 'custom')</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">cycleId</span><span class="field-type">INTEGER - Foreign Key to
+                        planning_cycles</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">isRecurring</span><span class="field-type">BOOLEAN - Default false</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">recurrence</span><span class="field-type">JSON - Recurrence schedule
+                        config</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">reminder</span><span class="field-type">JSON - {enabled, time}</span>
+                </div>
+            </div>
+
+            <div class="model-card">
+                <h4>🔄 PlanningCycle Model</h4>
+                <p>Supports custom planning periods like 52-week challenges or 365-day plans with progress tracking.</p>
+                <div class="field">
+                    <span class="field-name">id</span><span class="field-type">INTEGER (Primary Key, Auto
+                        Increment)</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">userId</span><span class="field-type">INTEGER - Foreign Key to users</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">name</span><span class="field-type">STRING(100) - Required</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">description</span><span class="field-type">STRING(500)</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">startDate / endDate</span><span class="field-type">DATE - Required</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">cycleType</span><span class="field-type">ENUM('weekly', 'daily', 'monthly',
+                        'custom')</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">totalUnits</span><span class="field-type">INTEGER - 1 to 365</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">progress</span><span class="field-type">JSON - Array of unit
+                        progress</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">status</span><span class="field-type">ENUM('active', 'completed', 'paused',
+                        'cancelled')</span>
+                </div>
+            </div>
+
+            <!-- Project Structure Section -->
+            <div class="page-break"></div>
+            <h2>📁 Complete Project Structure</h2>
+
+            <div class="structure-tree">
+                <span class="folder">TODO/</span>
+                ├── <span class="folder">server/</span> <span class="comment"># Backend API (Express.js + MySQL)</span>
+                │ ├── <span class="folder">config/</span>
+                │ │ └── <span class="file">database.js</span> <span class="comment"># Sequelize MySQL connection &
+                    sync</span>
+                │ ├── <span class="folder">controllers/</span> <span class="comment"># Business logic handlers</span>
+                │ │ ├── <span class="file">authController.js</span> <span class="comment"># Login, register, profile,
+                    preferences</span>
+                │ │ ├── <span class="file">taskController.js</span> <span class="comment"># CRUD + filtering +
+                    calendar</span>
+                │ │ ├── <span class="file">cycleController.js</span> <span class="comment"># Planning cycle
+                    management</span>
+                │ │ └── <span class="file">analyticsController.js</span> <span class="comment"># Summary, trends,
+                    scores</span>
+                │ ├── <span class="folder">middleware/</span>
+                │ │ ├── <span class="file">auth.js</span> <span class="comment"># JWT token verification</span>
+                │ │ └── <span class="file">errorHandler.js</span> <span class="comment"># Global error handling</span>
+                │ ├── <span class="folder">models/</span> <span class="comment"># Sequelize model definitions</span>
+                │ │ ├── <span class="file">User.js</span> <span class="comment"># User account + password hashing</span>
+                │ │ ├── <span class="file">Task.js</span> <span class="comment"># Task with all fields + hooks</span>
+                │ │ ├── <span class="file">PlanningCycle.js</span> <span class="comment"># Custom planning cycles</span>
+                │ │ └── <span class="file">index.js</span> <span class="comment"># Model associations & exports</span>
+                │ ├── <span class="folder">routes/</span> <span class="comment"># API route definitions</span>
+                │ │ ├── <span class="file">auth.js</span> <span class="comment"># /api/auth/* endpoints</span>
+                │ │ ├── <span class="file">tasks.js</span> <span class="comment"># /api/tasks/* endpoints</span>
+                │ │ ├── <span class="file">cycles.js</span> <span class="comment"># /api/cycles/* endpoints</span>
+                │ │ └── <span class="file">analytics.js</span> <span class="comment"># /api/analytics/* endpoints</span>
+                │ ├── <span class="folder">__tests__/</span> <span class="comment"># Jest test suites</span>
+                │ │ ├── <span class="file">auth.test.js</span>
+                │ │ ├── <span class="file">tasks.test.js</span>
+                │ │ └── <span class="file">cycles.test.js</span>
+                │ ├── <span class="file">.env</span> <span class="comment"># Environment variables (not in git)</span>
+                │ ├── <span class="file">.env.example</span> <span class="comment"># Example config template</span>
+                │ ├── <span class="file">package.json</span> <span class="comment"># Server dependencies &
+                    scripts</span>
+                │ ├── <span class="file">jest.config.js</span> <span class="comment"># Jest test configuration</span>
+                │ └── <span class="file">server.js</span> <span class="comment"># Express app entry point</span>
+                │
+                ├── <span class="folder">client/</span> <span class="comment"># Frontend (React 19 + Vite 7)</span>
+                │ ├── <span class="folder">src/</span>
+                │ │ ├── <span class="folder">components/</span>
+                │ │ │ ├── <span class="folder">common/</span> <span class="comment"># Modal, Loader,
+                    ErrorBoundary</span>
+                │ │ │ ├── <span class="folder">layout/</span> <span class="comment"># Sidebar, MainLayout</span>
+                │ │ │ └── <span class="folder">tasks/</span> <span class="comment"># TaskCard, TaskForm, TaskList</span>
+                │ │ ├── <span class="folder">contexts/</span> <span class="comment"># React Context providers</span>
+                │ │ │ ├── <span class="file">AuthContext.jsx</span> <span class="comment"># Auth state, login, register,
+                    theme</span>
+                │ │ │ └── <span class="file">TaskContext.jsx</span> <span class="comment"># Task CRUD operations</span>
+                │ │ ├── <span class="folder">pages/</span> <span class="comment"># Page components</span>
+                │ │ │ ├── <span class="file">Dashboard.jsx</span> <span class="comment"># Overview & quick stats</span>
+                │ │ │ ├── <span class="file">Tasks.jsx</span> <span class="comment"># Full task management</span>
+                │ │ │ ├── <span class="file">Calendar.jsx</span> <span class="comment"># Monthly calendar view</span>
+                │ │ │ ├── <span class="file">Planning.jsx</span> <span class="comment"># Planning cycles</span>
+                │ │ │ ├── <span class="file">Analytics.jsx</span> <span class="comment"># Charts & insights</span>
+                │ │ │ ├── <span class="file">Settings.jsx</span> <span class="comment"># User preferences</span>
+                │ │ │ ├── <span class="file">Login.jsx</span> <span class="comment"># Login form</span>
+                │ │ │ └── <span class="file">Register.jsx</span> <span class="comment"># Registration form</span>
+                │ │ ├── <span class="folder">services/</span>
+                │ │ │ └── <span class="file">api.js</span> <span class="comment"># Axios instance with base URL</span>
+                │ │ ├── <span class="file">App.jsx</span> <span class="comment"># Main app with routing</span>
+                │ │ ├── <span class="file">main.jsx</span> <span class="comment"># React entry point</span>
+                │ │ ├── <span class="file">index.css</span> <span class="comment"># Global styles & design system</span>
+                │ │ └── <span class="file">App.css</span> <span class="comment"># App-specific styles</span>
+                │ ├── <span class="file">index.html</span> <span class="comment"># HTML template</span>
+                │ ├── <span class="file">package.json</span> <span class="comment"># Client dependencies &
+                    scripts</span>
+                │ └── <span class="file">vite.config.js</span> <span class="comment"># Vite configuration</span>
+                │
+                ├── <span class="file">TaskFlow_Project_Documentation.html</span> <span class="comment"># This
+                    documentation</span>
+                ├── <span class="file">README.md</span> <span class="comment"># Project readme</span>
+                └── <span class="file">.gitignore</span> <span class="comment"># Git ignore rules</span>
+            </div>
+
+            <!-- Prerequisites Section -->
+            <h2>📋 Prerequisites</h2>
+            <p>Before running the application, ensure you have the following installed on your system:</p>
+            <ul>
+                <li><strong>Node.js 18 or higher</strong> - JavaScript runtime environment. Download from <a
+                        href="https://nodejs.org/">nodejs.org</a></li>
+                <li><strong>npm</strong> (included with Node.js) or <strong>yarn</strong> - Package manager for
+                    installing dependencies</li>
+                <li><strong>XAMPP</strong> - Provides MySQL database server. Start the MySQL service before running the
+                    app</li>
+                <li><strong>Web Browser</strong> - Modern browser (Chrome, Firefox, Edge) for accessing the application
+                </li>
+                <li><strong>Git</strong> (optional) - For version control and cloning the repository</li>
+            </ul>
+
+            <!-- Setup Instructions -->
+            <div class="page-break"></div>
+            <h2>🚀 Installation & Setup Guide</h2>
+
+            <h3>Step 1: Navigate to Project Directory</h3>
+            <div class="command-box">
+                <span class="prompt">$</span> cd c:\projects\TODO
+            </div>
+
+            <h3>Step 2: Start MySQL Database (XAMPP)</h3>
+            <p>Ensure MySQL is running on your system:</p>
+            <div class="command-box">
+                <span class="comment"># 1. Open XAMPP Control Panel</span><br>
+                <span class="comment"># 2. Click "Start" next to MySQL module</span><br>
+                <span class="comment"># 3. Open phpMyAdmin (http://localhost/phpmyadmin)</span><br>
+                <span class="comment"># 4. Create a new database called 'taskflow'</span><br>
+                <span class="comment"># Note: Tables are auto-created by Sequelize on first server start</span>
+            </div>
+
+            <h3>Step 3: Install Backend Dependencies</h3>
+            <div class="command-box">
+                <span class="prompt">$</span> cd server<br>
+                <span class="prompt">$</span> npm install
+            </div>
+            <p>This installs: Express.js, Sequelize, mysql2, jsonwebtoken, bcryptjs, cors, dotenv, and dev dependencies
+                like Jest.</p>
+
+            <h3>Step 4: Configure Environment Variables</h3>
+            <p>Create or edit the <code>.env</code> file in the <code>server</code> directory:</p>
+            <div class="env-box">
+                <code>PORT=5000</code>
+                <code>DB_HOST=localhost</code>
+                <code>DB_PORT=3306</code>
+                <code>DB_NAME=taskflow</code>
+                <code>DB_USER=root</code>
+                <code>DB_PASSWORD=</code>
+                <code>JWT_SECRET=your-super-secret-jwt-key-change-in-production</code>
+                <code>JWT_EXPIRE=7d</code>
+                <code>NODE_ENV=development</code>
+            </div>
+
+            <div class="warning-box">
+                <strong>⚠️ Important Security Notes:</strong>
+                <ul>
+                    <li>Always change <code>JWT_SECRET</code> to a strong, unique value in production</li>
+                    <li>Never commit your <code>.env</code> file to version control</li>
+                    <li>Set a password for your MySQL user in production environments</li>
+                </ul>
+            </div>
+
+            <h3>Step 5: Install Frontend Dependencies</h3>
+            <div class="command-box">
+                <span class="prompt">$</span> cd ../client<br>
+                <span class="prompt">$</span> npm install
+            </div>
+            <p>This installs: React 19, react-dom, react-router-dom v7, axios, date-fns, lucide-react, recharts, and
+                Vite 7 with ESLint.</p>
+
+            <h3>Step 6: Start the Backend Server</h3>
+            <div class="command-box">
+                <span class="prompt">$</span> cd server<br>
+                <span class="prompt">$</span> npm run dev
+            </div>
+            <p>The server will start on <strong>http://localhost:5000</strong>. On first run, Sequelize will
+                automatically create the database tables.</p>
+
+            <h3>Step 7: Start the Frontend Development Server</h3>
+            <p>Open a new terminal window:</p>
+            <div class="command-box">
+                <span class="prompt">$</span> cd client<br>
+                <span class="prompt">$</span> npm run dev
+            </div>
+            <p>The frontend will start on <strong>http://localhost:5173</strong></p>
+
+            <div class="success-box">
+                <strong>✅ Success!</strong>
+                <p>Open your browser and navigate to <strong>http://localhost:5173</strong> to access TaskFlow. Create
+                    an account to get started!</p>
+            </div>
+
+            <!-- API Documentation -->
+            <div class="page-break"></div>
+            <h2>🔌 Complete API Reference</h2>
+
+            <h3>Authentication Endpoints</h3>
+            <table class="api-table">
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                    <th>Auth Required</th>
+                </tr>
+                <tr>
+                    <td><span class="method post">POST</span></td>
+                    <td><code>/api/auth/register</code></td>
+                    <td>Register a new user account. Returns JWT token.</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td><span class="method post">POST</span></td>
+                    <td><code>/api/auth/login</code></td>
+                    <td>Authenticate user and receive JWT token.</td>
+                    <td>No</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td><code>/api/auth/me</code></td>
+                    <td>Get current authenticated user's profile.</td>
+                    <td>Yes</td>
+                </tr>
+                <tr>
+                    <td><span class="method put">PUT</span></td>
+                    <td><code>/api/auth/preferences</code></td>
+                    <td>Update user preferences (theme, notifications).</td>
+                    <td>Yes</td>
+                </tr>
+            </table>
+
+            <h3>Task Endpoints</h3>
+            <table class="api-table">
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td><code>/api/tasks</code></td>
+                    <td>Get all user's tasks with optional filters (status, priority, category, planningType, page,
+                        limit)</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td><code>/api/tasks/today</code></td>
+                    <td>Get tasks due today or without due date (current day's tasks)</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td><code>/api/tasks/calendar/:year/:month</code></td>
+                    <td>Get all tasks for a specific month (used by Calendar view)</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td><code>/api/tasks/:id</code></td>
+                    <td>Get a single task by ID</td>
+                </tr>
+                <tr>
+                    <td><span class="method post">POST</span></td>
+                    <td><code>/api/tasks</code></td>
+                    <td>Create a new task with all optional fields</td>
+                </tr>
+                <tr>
+                    <td><span class="method put">PUT</span></td>
+                    <td><code>/api/tasks/:id</code></td>
+                    <td>Update an existing task (full update)</td>
+                </tr>
+                <tr>
+                    <td><span class="method patch">PATCH</span></td>
+                    <td><code>/api/tasks/:id/status</code></td>
+                    <td>Update only the task status field</td>
+                </tr>
+                <tr>
+                    <td><span class="method delete">DELETE</span></td>
+                    <td><code>/api/tasks/:id</code></td>
+                    <td>Permanently delete a task</td>
+                </tr>
+            </table>
+
+            <h3>Planning Cycle Endpoints</h3>
+            <table class="api-table">
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td><code>/api/cycles</code></td>
+                    <td>Get all user's planning cycles with completion percentage</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td><code>/api/cycles/templates</code></td>
+                    <td>Get preset cycle templates (52-week, 365-day, 30-day, 90-day)</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td><code>/api/cycles/:id</code></td>
+                    <td>Get a single cycle by ID with full details</td>
+                </tr>
+                <tr>
+                    <td><span class="method post">POST</span></td>
+                    <td><code>/api/cycles</code></td>
+                    <td>Create a new planning cycle</td>
+                </tr>
+                <tr>
+                    <td><span class="method put">PUT</span></td>
+                    <td><code>/api/cycles/:id</code></td>
+                    <td>Update a cycle (name, description, progress, status)</td>
+                </tr>
+                <tr>
+                    <td><span class="method delete">DELETE</span></td>
+                    <td><code>/api/cycles/:id</code></td>
+                    <td>Delete a planning cycle</td>
+                </tr>
+            </table>
+
+            <h3>Analytics Endpoints</h3>
+            <table class="api-table">
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td><code>/api/analytics/summary</code></td>
+                    <td>Get productivity summary (total, completed, pending, in-progress, overdue counts)</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td><code>/api/analytics/trends</code></td>
+                    <td>Get task completion trends over time (daily/weekly data for charts)</td>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td><code>/api/analytics/score</code></td>
+                    <td>Get productivity score (0-100) based on completion rate and priorities</td>
+                </tr>
+            </table>
+
+            <h3>Utility Endpoints</h3>
+            <table class="api-table">
+                <tr>
+                    <th>Method</th>
+                    <th>Endpoint</th>
+                    <th>Description</th>
+                </tr>
+                <tr>
+                    <td><span class="method get">GET</span></td>
+                    <td><code>/api/health</code></td>
+                    <td>Health check endpoint - returns {status: 'ok', timestamp}</td>
+                </tr>
+            </table>
+
+            <!-- Application Pages -->
+            <div class="page-break"></div>
+            <h2>📱 Application Pages & Routes</h2>
+
+            <h3>Public Pages (No Authentication Required)</h3>
+            <ul>
+                <li><strong>Login Page</strong> (<code>/login</code>) - User authentication form with email/password.
+                    Redirects to dashboard on success.</li>
+                <li><strong>Register Page</strong> (<code>/register</code>) - New user registration with name, email,
+                    and password. Automatically logs in after registration.</li>
+            </ul>
+
+            <h3>Protected Pages (Requires Authentication)</h3>
+            <ul>
+                <li><strong>Dashboard</strong> (<code>/dashboard</code>) - Main overview page showing quick stats (total
+                    tasks, completed, pending, overdue), today's tasks list, recent activity, and a mini completion
+                    trends chart.</li>
+                <li><strong>Tasks</strong> (<code>/tasks</code>) - Full task management interface with filtering by
+                    status/priority/category, sorting options, task creation modal, and complete CRUD operations.</li>
+                <li><strong>Calendar</strong> (<code>/calendar</code>) - Monthly calendar view displaying tasks on their
+                    due dates. Click any day to add a task. Color-coded by priority and status. Navigate between months.
+                </li>
+                <li><strong>Planning</strong> (<code>/planning</code>) - Create and manage planning cycles (52-week
+                    challenges, 365-day plans, custom cycles). Track progress with visual indicators and completion
+                    percentages.</li>
+                <li><strong>Analytics</strong> (<code>/analytics</code>) - Detailed productivity insights with charts:
+                    completion trends (area chart), priority distribution (pie chart), category breakdown,
+                    weekly/monthly
+                    comparisons, and productivity score.</li>
+                <li><strong>Settings</strong> (<code>/settings</code>) - User preferences including theme toggle
+                    (dark/light), default view selection, notification settings, and account information.</li>
+            </ul>
+
+            <!-- How It Works -->
+            <h2>⚙️ How the Application Works</h2>
+
+            <h3>Authentication Flow</h3>
+            <ol class="step-list">
+                <li><strong>Registration:</strong> User submits name, email, password. Server validates input, hashes
+                    password with bcrypt (10 salt rounds), stores in MySQL, and returns JWT token with user data.</li>
+                <li><strong>Login:</strong> User submits email/password. Server finds user by lowercase email, verifies
+                    password using bcrypt.compare(), generates JWT token with 7-day expiry, and returns token with user
+                    data.</li>
+                <li><strong>Token Storage:</strong> Frontend stores JWT token in localStorage. Axios interceptor
+                    automatically adds "Authorization: Bearer [token]" header to all API requests.</li>
+                <li><strong>Route Protection:</strong> Auth middleware extracts and verifies JWT from header. Invalid or
+                    expired tokens return 401 Unauthorized. Valid tokens attach user info to request object.</li>
+                <li><strong>Session Persistence:</strong> On app load, AuthContext checks localStorage for token, calls
+                    /api/auth/me to validate and retrieve user profile. Invalid tokens are cleared.</li>
+            </ol>
+
+            <h3>Data Flow Architecture</h3>
+            <ol class="step-list">
+                <li><strong>React Components:</strong> UI components render based on state from Context providers.
+                    User interactions trigger context methods (createTask, updateTask, etc.).</li>
+                <li><strong>Context Providers:</strong> AuthContext manages user state, login/logout, theme.
+                    TaskContext manages tasks array, CRUD operations, pagination, loading states.</li>
+                <li><strong>API Service (Axios):</strong> Centralized axios instance with baseURL
+                    "http://localhost:5000/api". All requests include auth token via interceptor. Handles errors
+                    consistently.</li>
+                <li><strong>Express Routes:</strong> Route files define endpoints and apply middleware. Auth middleware
+                    protects routes. Requests forwarded to controllers.</li>
+                <li><strong>Controllers:</strong> Business logic layer. Validate input, interact with Sequelize models,
+                    handle errors, return JSON responses.</li>
+                <li><strong>Sequelize Models:</strong> Define schema, validations, hooks, and instance methods. Interact
+                    with MySQL database. Handle data integrity.</li>
+                <li><strong>MySQL Database:</strong> Persistent storage for users, tasks, and planning_cycles tables.
+                    Indexed for performance on common queries.</li>
+            </ol>
+
+            <h3>Task Status Workflow</h3>
+            <ul>
+                <li><strong>Pending:</strong> Default status for new tasks. Task is created but not started.</li>
+                <li><strong>In Progress:</strong> Task work has begun. User actively working on it.</li>
+                <li><strong>Completed:</strong> Task is finished. Sequelize hook automatically sets completedAt
+                    timestamp.</li>
+                <li><strong>Archived:</strong> Completed task moved to archive. Excluded from active views but kept for
+                    analytics.</li>
+            </ul>
+
+            <h3>Analytics Calculation</h3>
+            <ul>
+                <li><strong>Productivity Score:</strong> Calculated from completion rate, priority weights (urgent tasks
+                    count more), and recency (recent completions boost score).</li>
+                <li><strong>Completion Trends:</strong> Groups tasks by completion date, shows daily/weekly completion
+                    counts over configurable time period.</li>
+                <li><strong>Priority Distribution:</strong> Counts tasks by priority level for pie chart visualization.
+                </li>
+            </ul>
+
+            <!-- Running Tests -->
+            <h2>🧪 Running Tests</h2>
+            <p>The project includes Jest-based test suites for the backend API. Tests use Supertest for HTTP
+                assertions.</p>
+
+            <div class="command-box">
+                <span class="comment"># Run all tests</span><br>
+                <span class="prompt">$</span> cd server<br>
+                <span class="prompt">$</span> npm test<br><br>
+                <span class="comment"># Run specific test suites</span><br>
+                <span class="prompt">$</span> npm run test:auth <span class="comment"># Authentication tests</span><br>
+                <span class="prompt">$</span> npm run test:tasks <span class="comment"># Task API tests</span><br>
+                <span class="prompt">$</span> npm run test:cycles <span class="comment"># Planning cycle
+                    tests</span><br><br>
+                <span class="comment"># Watch mode for development</span><br>
+                <span class="prompt">$</span> npm run test:watch
+            </div>
+
+            <p>Test coverage includes: User registration/login validation, JWT token generation/verification, task CRUD
+                operations, authorization checks, and error handling.</p>
+
+            <!-- Production Build -->
+            <h2>📦 Production Build & Deployment</h2>
+
+            <h3>Building the Frontend</h3>
+            <div class="command-box">
+                <span class="prompt">$</span> cd client<br>
+                <span class="prompt">$</span> npm run build
+            </div>
+            <p>This creates optimized production files in the <code>client/dist</code> directory. Files are minified
+                and code-split for optimal loading.</p>
+
+            <h3>Running in Production</h3>
+            <div class="command-box">
+                <span class="comment"># Set environment to production</span><br>
+                <span class="prompt">$</span> set NODE_ENV=production<br><br>
+                <span class="comment"># Start the server</span><br>
+                <span class="prompt">$</span> cd server<br>
+                <span class="prompt">$</span> npm start
+            </div>
+
+            <div class="warning-box">
+                <strong>🔒 Production Security Checklist:</strong>
+                <ul>
+                    <li>Use strong, random JWT_SECRET (32+ characters)</li>
+                    <li>Set MySQL password and update DB_PASSWORD</li>
+                    <li>Use HTTPS in production</li>
+                    <li>Configure CORS for your specific domain</li>
+                    <li>Enable rate limiting for API endpoints</li>
+                </ul>
+            </div>
+
+            <!-- Quick Reference -->
+            <div class="page-break"></div>
+            <h2>📌 Quick Reference</h2>
+
+            <table class="api-table">
+                <tr>
+                    <th>Action</th>
+                    <th>Command</th>
+                </tr>
+                <tr>
+                    <td>Install server dependencies</td>
+                    <td><code>cd server && npm install</code></td>
+                </tr>
+                <tr>
+                    <td>Install client dependencies</td>
+                    <td><code>cd client && npm install</code></td>
+                </tr>
+                <tr>
+                    <td>Start backend (development)</td>
+                    <td><code>cd server && npm run dev</code></td>
+                </tr>
+                <tr>
+                    <td>Start frontend (development)</td>
+                    <td><code>cd client && npm run dev</code></td>
+                </tr>
+                <tr>
+                    <td>Run backend tests</td>
+                    <td><code>cd server && npm test</code></td>
+                </tr>
+                <tr>
+                    <td>Build for production</td>
+                    <td><code>cd client && npm run build</code></td>
+                </tr>
+                <tr>
+                    <td>Start production server</td>
+                    <td><code>cd server && npm start</code></td>
+                </tr>
+                <tr>
+                    <td>Lint frontend code</td>
+                    <td><code>cd client && npm run lint</code></td>
+                </tr>
+                <tr>
+                    <td>Preview production build</td>
+                    <td><code>cd client && npm run preview</code></td>
+                </tr>
+            </table>
+
+            <div class="info-box">
+                <strong>📍 Default URLs:</strong>
+                <ul>
+                    <li><strong>Frontend:</strong> http://localhost:5173</li>
+                    <li><strong>Backend API:</strong> http://localhost:5000</li>
+                    <li><strong>Health Check:</strong> http://localhost:5000/api/health</li>
+                    <li><strong>phpMyAdmin:</strong> http://localhost/phpmyadmin</li>
+                </ul>
+            </div>
+
+            <!-- Troubleshooting -->
+            <h2>🔧 Troubleshooting</h2>
+            <div class="model-card">
+                <h4>Common Issues & Solutions</h4>
+                <div class="field">
+                    <span class="field-name">"Cannot connect to database"</span>
+                    <span class="field-type">Ensure MySQL is running in XAMPP and 'taskflow' database exists</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">"JWT malformed" error</span>
+                    <span class="field-type">Clear localStorage and login again. Token may be corrupted.</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">Blank screen on frontend</span>
+                    <span class="field-type">Check browser console for errors. Ensure backend is running.</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">CORS errors</span>
+                    <span class="field-type">Server allows all origins by default. Check if backend is running on port
+                        5000.</span>
+                </div>
+                <div class="field">
+                    <span class="field-name">"Port already in use"</span>
+                    <span class="field-type">Kill existing process or change PORT in .env file</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <h3>TaskFlow Project Documentation</h3>
+            <p>Built with ❤️ using Modern Web Technologies</p>
+            <p>React 19 • Express.js • Sequelize • MySQL</p>
+            <p style="margin-top: 15px; font-size: 0.9rem;">Last Updated: January 2026</p>
+        </div>
+    </div>
+</body>
+
+</html>

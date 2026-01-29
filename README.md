@@ -42,7 +42,7 @@ Advanced code analysis platform with intelligent multiagent workflow for debuggi
 2. The script will verify dependencies and launch both servers automatically.
 
 ### Manual Setup
-40: ### Backend Setup
+### Backend Setup
 
 ```bash
 # Navigate to backend directory
@@ -137,7 +137,8 @@ frontend/src/
 │   ├── CodeEditor.jsx          # Monaco editor
 │   ├── WorkflowDashboard.jsx   # Agent status display
 │   ├── ResultsPanel.jsx        # Analysis results
-│   └── AlgorithmCanvas.jsx     # Visualization canvas
+│   ├── AlgorithmCanvas.jsx     # Visualization canvas
+│   └── CodeDiff.jsx            # Code difference viewer
 └── styles/                     # CSS files
 ```
 
@@ -195,9 +196,9 @@ Each visualization includes:
 
 ## 🛡️ Security Features
 
-- **Vulnerability Detection**: SQL injection, XSS, command injection
+- **Vulnerability Detection**: SQL injection, XSS, command injection, buffer overflows
 - **Hardcoded Secrets**: Detects passwords and API keys in code
-- **Insecure Patterns**: Identifies unsafe random number generation
+- **Insecure Patterns**: Identifies unsafe random number generation, null pointers
 - **OWASP Compliance**: Checks against Top 10 vulnerabilities
 
 ## 📊 Code Quality Metrics
@@ -220,7 +221,7 @@ This project is licensed under the MIT License.
 
 - Monaco Editor for the code editor component
 - Chart.js for data visualization
-- D3.js for algorithm visualizations
+- Radix UI for accessible components
 - Radon for Python complexity metrics
 - Bandit for security analysis
 
